@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hayatu Textile Materials</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#07111f;
+    color:#fff;
+}
+
+/* NAVBAR */
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 6%;
+    background:rgba(7,17,31,.97);
+    border-bottom:1px solid #26364a;
+}
+
+.logo{
+    color:#f5b83d;
+    font-size:20px;
+    font-weight:bold;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:18px;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#f5b83d;
+}
+
+/* HERO */
+.hero{
+    min-height:88vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:50px 20px;
+
+    background:
+    linear-gradient(
+        rgba(3,10,20,.72),
+        rgba(3,10,20,.94)
+    ),
+    url("https://commons.wikimedia.org/wiki/Special:Redirect/file/Bazin%20fabric.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero h1{
+    font-size:clamp(40px,8vw,75px);
+    line-height:1.05;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#f5b83d;
+}
+
+.hero p{
+    color:#d2dbe5;
+    max-width:700px;
+    margin:12px auto;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.buttons{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 25px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.gold{
+    background:#f5b83d;
+    color:#111827;
+}
+
+.outline{
+    color:#f5b83d;
+    border:1px solid #f5b83d;
+}
+
+/* SECTIONS */
+section{
+    padding:80px 6%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.title h2{
+    color:#f5b83d;
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.title p{
+    color:#94a3b8;
+}
+
+/* SEARCH */
+.search-box{
+    max-width:600px;
+    margin:0 auto 35px;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px 20px;
+    border-radius:12px;
+    border:1px solid #334155;
+    outline:none;
+    background:#102033;
+    color:#fff;
+    font-size:16px;
+}
+
+.search-box input:focus{
+    border-color:#f5b83d;
+}
+
+/* PRODUCTS */
+.products{
+    max-width:1200px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:24px;
+}
+
+.card{
+    background:#102033;
+    border:1px solid #26364a;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#f5b83d;
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+}
+
+.card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    display:block;
+}
+
+.card-content{
+    padding:21px;
+}
+
+.card h3{
+    font-size:19px;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#94a3b8;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.price{
+    display:inline-block;
+    margin-top:14px;
+    padding:7px 12px;
+    border-radius:8px;
+    color:#f5b83d;
+    background:rgba(245,184,61,.08);
+    font-weight:bold;
+    font-size:13px;
+}
+
+.order{
+    display:block;
+    margin-top:16px;
+    text-align:center;
+    padding:12px;
+    border-radius:10px;
+    background:#20c76b;
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.order:hover{
+    background:#18a957;
+}
+
+/* ABOUT */
+.about{
+    background:#0b1726;
+}
+
+.about-box{
+    max-width:850px;
+    margin:auto;
+    padding:40px 30px;
+    text-align:center;
+    background:#102033;
+    border:1px solid #26364a;
+    border-radius:22px;
+}
+
+.about-box p{
+    color:#cbd5e1;
+    line-height:1.9;
+}
+
+.about-box strong{
+    color:#f5b83d;
+}
+
+/* CONTACT */
+.contact-box{
+    max-width:700px;
+    margin:auto;
+    padding:40px 25px;
+    text-align:center;
+    background:#102033;
+    border:1px solid #26364a;
+    border-radius:22px;
+}
+
+.contact-box h2{
+    color:#f5b83d;
+    margin-bottom:10px;
+}
+
+.contact-box p{
+    color:#94a3b8;
+    margin-bottom:25px;
+}
+
+.contact-buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.whatsapp{
+    background:#20c76b;
+    color:white;
+}
+
+.call{
+    background:#2563eb;
+    color:white;
+}
+
+/* FOOTER */
+footer{
+    padding:30px 15px;
+    text-align:center;
+    background:#030914;
+    color:#94a3b8;
+    font-size:13px;
+}
+
+footer strong{
+    color:#f5b83d;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+    nav{
+        padding:13px 10px;
+    }
+
+    .logo{
+        font-size:14px;
+    }
+
+    nav a{
+        margin-left:6px;
+        font-size:10px;
+    }
+
+    .hero{
+        min-height:80vh;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    section{
+        padding:60px 15px;
+    }
+
+    .title h2{
+        font-size:29px;
+    }
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .card img{
+        height:300px;
+    }
+
+    .btn{
+        width:100%;
+        max-width:300px;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+    <div class="logo">
+        HAYATU TEXTILE
+    </div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#products">Kaya</a>
+        <a href="#about">Game Da Mu</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+<header class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Hayatu <span>Textile</span> Materials
+        </h1>
+
+        <p>
+            Kyawawan kayan masaka masu inganci,
+            na zamani da na gargajiya,
+            a farashi mai sauƙi.
+        </p>
+
+        <p>
+            📍 Central Market, Bauchi State
+        </p>
+
+        <div class="buttons">
+
+            <a href="#products" class="btn gold">
+                🛍️ Duba Kaya
+            </a>
+
+            <a href="#contact" class="btn outline">
+                📞 Tuntube Mu
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- PRODUCTS -->
+<section id="products">
+
+    <div class="title">
+
+        <h2>Kayayyakinmu</h2>
+
+        <p>
+            Shadda, Bazin, Yadi da sauran kayan masaka
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="🔍 Nemi kaya... misali Bazin"
+            onkeyup="searchProducts()"
+        >
+
+    </div>
+
+
+    <div class="products" id="productList">
+
+
+        <!-- SHADDA -->
+        <div class="card">
+
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Shadda%20voil.jpg"
+            alt="Shadda Fabric">
+
+            <div class="card-content">
+
+                <h3>Shadda / Shadda Voil</h3>
+
+                <p>
+                    Kyawawan kayan Shadda domin
+                    dinki na gargajiya da na zamani.
+                </p>
+
+                <span class="price">
+                    Farashi: A tambaya
+                </span>
+
+                <a
+                class="order"
+                href="https://wa.me/2349168323438?text=Assalamu%20alaikum,%20ina%20sha'awar%20Shadda%20/%20Shadda%20Voil."
+                target="_blank">
+                    💬 Yi Order
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- BAZIN -->
+        <div class="card">
+
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Bazin%20fabric.jpg"
+            alt="Bazin Fabric">
+
+            <div class="card-content">
+
+                <h3>Bazin Fabric</h3>
+
+                <p>
+                    Bazin mai kyau domin dinki
+                    da kayan gargajiya.
+                </p>
+
+                <span class="price">
+                    Farashi: A tambaya
+                </span>
+
+                <a
+                class="order"
+                href="https://wa.me/2349168323438?text=Assalamu%20alaikum,%20ina%20sha'awar%20Bazin%20Fabric."
+                target="_blank">
+                    💬 Yi Order
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- YADI -->
+        <div class="card">
+
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Afrikanische%20Textilien.jpg"
+            alt="African Textile">
+
+            <div class="card-content">
+
+                <h3>Yadi / African Textile</h3>
+
+                <p>
+                    Yadudduka masu launuka da
+                    designs daban-daban.
+                </p>
+
+                <span class="price">
+                    Farashi: A tambaya
+                </span>
+
+                <a
+                class="order"
+                href="https://wa.me/2349168323438?text=Assalamu%20alaikum,%20ina%20sha'awar%20Yadi%20/%20African%20Textile."
+                target="_blank">
+                    💬 Yi Order
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ANKARA -->
+        <div class="card">
+
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Akyekyedie%20akyi%20fabric.jpg"
+            alt="Ankara Fabric">
+
+            <div class="card-content">
+
+                <h3>Ankara Materials</h3>
+
+                <p>
+                    Ankara masu kyau domin
+                    dinki na zamani.
+                </p>
+
+                <span class="price">
+                    Farashi: A tambaya
+                </span>
+
+                <a
+                class="order"
+                href="https://wa.me/2349168323438?text=Assalamu%20alaikum,%20ina%20sha'awar%20Ankara%20Materials."
+                target="_blank">
+                    💬 Yi Order
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- BAZIN RICHE -->
+        <div class="card">
+
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Bazin%20richi.jpeg"
+            alt="Bazin Riche">
+
+            <div class="card-content">
+
+                <h3>Bazin Riche</h3>
+
+                <p>
+                    Kyakkyawan Bazin Riche domin
+                    manyan kaya da dinki.
+                </p>
+
+                <span class="price">
+                    Farashi: A tambaya
+                </span>
+
+                <a
+                class="order"
+                href="https://wa.me/2349168323438?text=Assalamu%20alaikum,%20ina%20sha'awar%20Bazin%20Riche."
+                target="_blank">
+                    💬 Yi Order
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- WHOLESALE -->
+        <div class="card">
+
+            <img
+            src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Bamako%20Fabric%20Stamper%20%2826613476748%29.jpg"
+            alt="Wholesale Textile Materials">
+
+            <div class="card-content">
+
+                <h3>Wholesale Materials</h3>
+
+                <p>
+                    Kayan masaka domin
+                    wholesale da retail.
+                </p>
+
+                <span class="price">
+                    Farashi: A tambaya
+                </span>
+
+                <a
+                class="order"
+                href="https://wa.me/2349168323438?text=Assalamu%20alaikum,%20ina%20sha'awar%20Wholesale%20Materials."
+                target="_blank">
+                    💬 Yi Order
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <div class="title">
+        <h2>Game Da Mu</h2>
+    </div>
+
+    <div class="about-box">
+
+        <p>
+            Barka da zuwa
+            <strong>Hayatu Textile Materials</strong>.
+            Muna sayar da nau'o'in kayan masaka
+            masu inganci domin dinki da kayan sawa.
+        </p>
+
+        <br>
+
+        <p>
+            Muna maraba da masu siya na
+            <strong>wholesale da retail.</strong>
+        </p>
+
+        <br>
+
+        <p>
+            📍 Central Market, Bauchi State
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <div class="title">
+
+        <h2>Tuntube Mu</h2>
+
+        <p>
+            Kana son kaya? Tuntube mu yanzu.
+        </p>
+
+    </div>
+
+
+    <div class="contact-box">
+
+        <h2>Hayatu Textile Materials</h2>
+
+        <p>
+            📍 Central Market, Bauchi State
+        </p>
+
+        <div class="contact-buttons">
+
+            <a
+            href="https://wa.me/2349168323438"
+            target="_blank"
+            class="btn whatsapp">
+                💬 WhatsApp
+            </a>
+
+            <a
+            href="tel:+2349168323438"
+            class="btn call">
+                📞 Call Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    © 2026
+    <strong>Hayatu Textile Materials</strong>
+
+    <br>
+
+    Central Market, Bauchi State
+
+</footer>
+
+
+<!-- SEARCH JAVASCRIPT -->
+<script>
+
+function searchProducts(){
+
+    let input =
+        document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+    let cards =
+        document
+        .querySelectorAll(".card");
+
+    cards.forEach(function(card){
+
+        let text =
+            card.innerText.toLowerCase();
+
+        if(text.includes(input)){
+
+            card.style.display = "";
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
